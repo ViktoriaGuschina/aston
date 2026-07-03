@@ -1,6 +1,6 @@
 import java.util.Arrays;
 
-class lesson2 {
+class Lesson2 {
 
     public static void printThreeWords() {
         String orange = "Orange";
