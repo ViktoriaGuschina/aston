@@ -1,39 +1,59 @@
-import org.junit.jupiter.api.Test;
-import static org.junit.jupiter.api.Assertions.*;
+import org.testng.annotations.Test;
+import org.testng.annotations.DataProvider;
+import static org.testng.Assert.*;
 
-class FactorialTest {
+public class FactorialTest {
 
     @Test
-    void testFactorialOfZero() {
-        assertEquals(1, main.Factorial.calculateFactorial(0));
+    public void testFactorialOfZero() {
+        assertEquals(main.Factorial.calculateFactorial(0), 1);
     }
 
     @Test
-    void testFactorialOfOne() {
-        assertEquals(1, main.Factorial.calculateFactorial(1));
+    public void testFactorialOfOne() {
+        assertEquals(main.Factorial.calculateFactorial(1), 1);
     }
 
     @Test
-    void testFactorialOfFive() {
-        assertEquals(120, main.Factorial.calculateFactorial(5));
+    public void testFactorialOfFive() {
+        assertEquals(main.Factorial.calculateFactorial(5), 120);
     }
 
     @Test
-    void testFactorialOfSeven() {
-        assertEquals(5040, main.Factorial.calculateFactorial(7));
+    public void testFactorialOfSeven() {
+        assertEquals(main.Factorial.calculateFactorial(7), 5040);
     }
 
     @Test
-    void testFactorialOfTen() {
-        assertEquals(3628800, main.Factorial.calculateFactorial(10));
+    public void testFactorialOfTen() {
+        assertEquals(main.Factorial.calculateFactorial(10), 3628800);
     }
 
-    @Test
-    void testNegativeNumberThrowsException() {
-        IllegalArgumentException exception = assertThrows(
-                IllegalArgumentException.class,
-                () -> main.Factorial.calculateFactorial(-5)
-        );
-        assertEquals("Факториал отрицательного числа не существует.", exception.getMessage());
+    @Test(expectedExceptions = IllegalArgumentException.class,
+            expectedExceptionsMessageRegExp = "Факториал отрицательного числа не существует.")
+    public void testNegativeNumberThrowsException() {
+        main.Factorial.calculateFactorial(-5);
+    }
+
+    @DataProvider(name = "factorialData")
+    public Object[][] factorialData() {
+        return new Object[][] {
+                {0, 1},
+                {1, 1},
+                {2, 2},
+                {3, 6},
+                {4, 24},
+                {5, 120},
+                {6, 720},
+                {7, 5040},
+                {8, 40320},
+                {9, 362880},
+                {10, 3628800}
+        };
+    }
+
+    @Test(dataProvider = "factorialData")
+    public void testFactorialWithDataProvider(int input, long expected) {
+        assertEquals(main.Factorial.calculateFactorial(input), expected);
     }
 }
