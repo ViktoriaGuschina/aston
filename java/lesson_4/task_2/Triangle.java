@@ -19,13 +19,12 @@ public class Triangle implements Shape {
     }
 
     @Override
-    public double calculatePerimeter() {
-        return sideA + sideB + sideC;
+    public double[] getSides() {
+        return new double[]{sideA, sideB, sideC};
     }
 
     @Override
     public double calculateArea() {
-        // Формула Герона
         double p = calculatePerimeter() / 2;
         return Math.sqrt(p * (p - sideA) * (p - sideB) * (p - sideC));
     }

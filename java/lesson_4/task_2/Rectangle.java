@@ -16,6 +16,11 @@ public class Rectangle implements Shape {
     }
 
     @Override
+    public double[] getSides() {
+        return new double[]{width, height, width, height};
+    }
+
+    @Override
     public double calculatePerimeter() {
         return 2 * (width + height);
     }

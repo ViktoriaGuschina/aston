@@ -3,8 +3,18 @@ package lesson_4.task_2;
 import java.awt.*;
 
 public interface Shape {
+
     default double calculatePerimeter() {
-        return 0;
+        double[] sides = getSides();
+        double perimeter = 0;
+        for (double side : sides) {
+            perimeter += side;
+        }
+        return perimeter;
+    }
+
+    default double[] getSides() {
+        return new double[0];
     }
 
     default double calculateArea() {
@@ -16,15 +26,15 @@ public interface Shape {
     Color getBorderColor();
 
     default void printInfo(String shapeName) {
-        System.out.println("=== " + shapeName + " ===");
+        System.out.println(shapeName);
         System.out.println("Периметр: " + calculatePerimeter());
         System.out.println("Площадь: " + calculateArea());
-        System.out.println("Цвет заливки: " + getColorName(getFillColor()));
-        System.out.println("Цвет границы: " + getColorName(getBorderColor()));
+        System.out.println("Цвет заливки: " + Shape.getColorName(getFillColor()));
+        System.out.println("Цвет границы: " + Shape.getColorName(getBorderColor()));
         System.out.println();
     }
 
-    private String getColorName(Color color) {
+    static String getColorName(Color color) {
         if (color.equals(Color.RED)) return "Красный";
         if (color.equals(Color.BLUE)) return "Синий";
         if (color.equals(Color.GREEN)) return "Зеленый";
