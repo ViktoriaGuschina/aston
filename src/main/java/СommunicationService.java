@@ -107,7 +107,6 @@ public class СommunicationService {
         return this;
     }
 
-
     public String getPlaceholderPhoneFieldСommunicationServices() {
         WebElement input = driver.findElement(phoneField);
         return input.getAttribute("placeholder");

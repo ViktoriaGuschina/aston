@@ -11,17 +11,11 @@ public class ServicePaymentWindow {
     private final By buttonPay = By.xpath("//button[contains(@class, 'colored disabled')]//span");
     private final By phoneLine = By.xpath("//span[contains(text(), '375297777777')]");
 
-//    private final By numberCardField = By.xpath("//input[@formcontrolname='creditCard']");
-//    private final By validityPeriodField = By.xpath("//input[@formcontrolname='expirationDate']");
-//    private final By cvcField = By.xpath("//input[@formcontrolname='cvc']");
-//    private final By nameField = By.xpath("//input[@formcontrolname='holder']");
-
     private final By numberCardLabel = By.xpath("//label[contains(text(),'Номер карты')]");
     private final By validityPeriodLabel = By.xpath("//label[contains(text(),'Срок действия')]");
     private final By cvcLabel = By.xpath("//label[contains(text(),'CVC')]");
     private final By nameLabel = By.xpath("//label[contains(text(),'Имя и фамилия')]");
 
-    private final By cardLogosContainer = By.xpath("//div[@class='cards-brands__container']");
     private final By visaLogo = By.xpath("//img[@src='assets/images/payment-icons/card-types/visa-system.svg']");
     private final By mastercardLogo = By.xpath("//img[@src='assets/images/payment-icons/card-types/mastercard-system.svg']");
     private final By belkartLogo = By.xpath("//img[@src='assets/images/payment-icons/card-types/belkart-system.svg']");
