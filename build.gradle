@@ -1,25 +1,55 @@
 plugins {
     id 'java'
+    id 'io.qameta.allure' version '2.11.2'
 }
 
 group = 'org.example'
 version = '1.0-SNAPSHOT'
 
+def allureVersion = "2.35.3"
+def aspectJVersion = '1.9.25'
+
 repositories {
     mavenCentral()
 }
 
+tasks.withType(JavaCompile) {
+    options.encoding = 'UTF-8'
+}
+
+tasks.withType(Javadoc) {
+    options.encoding = 'UTF-8'
+}
+
+configurations {
+    agent {
+        canBeResolved = true
+        canBeConsumed = true
+    }
+}
+
 dependencies {
-    testImplementation 'org.junit.jupiter:junit-jupiter:5.10.0'
+    testImplementation platform('org.junit:junit-bom:5.10.0')
     testImplementation 'org.junit.jupiter:junit-jupiter'
-    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+
+    implementation platform("io.qameta.allure:allure-bom:$allureVersion")
+    implementation "io.qameta.allure:allure-java-commons"
+    implementation "org.aspectj:aspectjweaver:$aspectJVersion"
+
+    agent "org.aspectj:aspectjweaver:$aspectJVersion"
+
     testImplementation 'io.rest-assured:rest-assured:5.5.7'
     implementation 'org.seleniumhq.selenium:selenium-java:3.141.59'
     implementation 'io.github.bonigarcia:webdrivermanager:5.6.2'
     implementation 'org.slf4j:slf4j-simple:2.0.9'
-
 }
 
 test {
     useJUnitPlatform()
+
+    jvmArgs = ["-javaagent:${configurations.agent.singleFile}"]
+
+    testLogging {
+        events "passed", "skipped", "failed"
+    }
 }

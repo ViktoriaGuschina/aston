@@ -1,3 +1,4 @@
+import io.qameta.allure.Step;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
@@ -14,22 +15,25 @@ public class InstallmentPlanService {
     public InstallmentPlanService(WebDriver driver) {
         this.driver = driver;
     }
-
+    @Step("Получение текста плейсхолдера поля телефон")
     public String getPlaceholderPhoneFieldInstallmentPlanServices() {
         WebElement input = driver.findElement(phoneField);
         return input.getAttribute("placeholder");
     }
 
+    @Step("Получение текста плейсхолдера поля сумма")
     public String getPlaceholderAmountFieldInstallmentPlanServices() {
         WebElement input = driver.findElement(amountField);
         return input.getAttribute("placeholder");
     }
 
+    @Step("Получение текста плейсхолдера поля email")
     public String getPlaceholderEmailFieldInstallmentPlanServices() {
         WebElement input = driver.findElement(emailField);
         return input.getAttribute("placeholder");
     }
 
+    @Step("Выбор услуги 'Рассрочка' из списка услуг")
     public InstallmentPlanService choosingInstallmentPlanService() {
         driver.findElement(listOfServices).click();
         driver.findElement(installmentPlan).click();

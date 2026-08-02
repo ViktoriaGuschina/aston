@@ -1,8 +1,9 @@
+import io.qameta.allure.Step;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 
-public class СommunicationService {
+public class CommunicationService {
 
     private final By title = By.xpath("//div[@class='col-12 col-xl-8']//h2[1]");
 
@@ -22,7 +23,7 @@ public class СommunicationService {
 
     private final WebDriver driver;
 
-    public СommunicationService(WebDriver driver) {
+    public CommunicationService(WebDriver driver) {
         this.driver = driver;
     }
 
@@ -51,52 +52,62 @@ public class СommunicationService {
         return driver.findElement(belcart).isDisplayed();
     }
 
-    public СommunicationService clickLearnMoreAboutServiceButton() {
+    @Step("Клик по ссылке 'Подробнее о сервисе'")
+    public CommunicationService clickLearnMoreAboutServiceButton() {
         driver.findElement(learnMoreAboutServiceButton).click();
         return this;
     }
 
+    @Step("Получение текста тайтла")
     public String getTitlePaymentByBankCard() {
         WebElement title = driver.findElement(titlePaymentByBankCard);
         return title.getText();
     }
 
-    private СommunicationService clickPhoneField() {
+    @Step("Клик по полю телефон")
+    private CommunicationService clickPhoneField() {
         driver.findElement(phoneField).click();
         return this;
     }
 
-    private СommunicationService typePhoneField(String phone) {
+    @Step("Ввод номера телефона")
+    private CommunicationService typePhoneField(String phone) {
         driver.findElement(phoneField).sendKeys(phone);
         return this;
     }
 
-    private СommunicationService clickAmountField() {
+    @Step("Клик по полю сумма")
+    private CommunicationService clickAmountField() {
         driver.findElement(amountField).click();
         return this;
     }
 
-    private СommunicationService typeAmountField(String amount) {
+    @Step("Ввод суммы")
+    private CommunicationService typeAmountField(String amount) {
         driver.findElement(amountField).sendKeys(amount);
         return this;
     }
 
-    private СommunicationService clickEmailField() {
+    @Step("Клик по полю email")
+    private CommunicationService clickEmailField() {
         driver.findElement(emailField).click();
         return this;
     }
 
-    private СommunicationService typeEmailField(String email) {
+    @Step("Ввод email")
+    private CommunicationService typeEmailField(String email) {
         driver.findElement(emailField).sendKeys(email);
         return this;
     }
 
-    private СommunicationService clickContinueButton() {
+    @Step("Клик по кнопке продолжить")
+    private CommunicationService clickContinueButton() {
         driver.findElement(continueButton).click();
         return this;
     }
 
-    public СommunicationService fillingOutFormCommunicationServices(String phone, String amount, String email) {
+    @Step("Заполнение формы оплаты услуги связи")
+    public CommunicationService fillingOutFormCommunicationServices(String phone, String amount, String email) {
         clickPhoneField();
         typePhoneField(phone);
         clickAmountField();
@@ -107,16 +118,19 @@ public class СommunicationService {
         return this;
     }
 
+    @Step("Получение текста плейсхолдера поля телефон")
     public String getPlaceholderPhoneFieldСommunicationServices() {
         WebElement input = driver.findElement(phoneField);
         return input.getAttribute("placeholder");
     }
 
+    @Step("Получение плейсхолдера поля 'Сумма'")
     public String getPlaceholderAmountFieldСommunicationServices() {
         WebElement input = driver.findElement(amountField);
         return input.getAttribute("placeholder");
     }
 
+    @Step("Получение плейсхолдера поля 'Email'")
     public String getPlaceholderEmailFieldСommunicationServices() {
         WebElement input = driver.findElement(emailField);
         return input.getAttribute("placeholder");

@@ -1,11 +1,17 @@
+import io.qameta.allure.Link;
+import io.qameta.allure.Owner;
+import io.qameta.allure.Story;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
+@Story("Тесты по разделу 'Рассрочка'")
 public class InstallmentPlanServiceTest extends BaseTest{
 
-    @DisplayName("Проверка всех плейсхолдеров полей оплаты услуги 'Рассрочка'")
     @Test
+    @DisplayName("Проверка всех плейсхолдеров полей")
+    @Owner("Вашурина Виктория")
+    @Link(name = "Website", url = "https://www.mts.by/")
     public void checkingPlaceholdersForInstallmentPlanService() {
 
         InstallmentPlanService page =

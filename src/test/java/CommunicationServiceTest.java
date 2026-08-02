@@ -1,26 +1,36 @@
+import io.qameta.allure.Link;
+import io.qameta.allure.Owner;
+import io.qameta.allure.Story;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
+import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.WebDriverWait;
 
-public class СommunicationServiceTest extends BaseTest {
+@Story("Тесты по разделу 'Услуги связи'")
+public class CommunicationServiceTest extends BaseTest {
 
-    @DisplayName("Проверка тайтла 'Онлайн пополнение без комиссии'")
     @Test
+    @DisplayName("Проверка тайтла 'Онлайн пополнение без комиссии'")
+    @Owner("Вашурина Виктория")
+    @Link(name = "Website", url = "https://www.mts.by/")
     public void titleTest() {
 
-        СommunicationService page =
-                new СommunicationService(driver);
+        CommunicationService page =
+                new CommunicationService(driver);
         String actualTitle = page.getTitle();
         String expectedTitle = "ОНЛАЙН ПОПОЛНЕНИЕ\nБЕЗ КОМИССИИ";
         Assertions.assertEquals(expectedTitle, actualTitle);
     }
 
-    @DisplayName("Проверка видимости логотипов банков")
     @Test
+    @DisplayName("Проверка видимости логотипов банков")
+    @Owner("Вашурина Виктория")
+    @Link(name = "Website", url = "https://www.mts.by/")
     public void logoVisibleTest() {
 
-        СommunicationService page =
-                new СommunicationService(driver);
+        CommunicationService page =
+                new CommunicationService(driver);
 
         Assertions.assertTrue(page.isVisaLogoDisplayed(), "Логотип Visa не отображается");
         Assertions.assertTrue(page.isVerifiedByVisaDisplayed(), "Логотип Verified By Visa не отображается");
@@ -29,12 +39,15 @@ public class СommunicationServiceTest extends BaseTest {
         Assertions.assertTrue(page.isBelcartDisplayed(), "Логотип Белкарт не отображается");
     }
 
-    @DisplayName("Клик по ссылке 'Подробнее о сервисе' и проверка тайтла открывшейся страницы")
+
     @Test
+    @DisplayName("Клик по ссылке 'Подробнее о сервисе' и проверка тайтла открывшейся страницы")
+    @Owner("Вашурина Виктория")
+    @Link(name = "Website", url = "https://www.mts.by/")
     public void clickOnLinkToLearnMoreAboutServiceTest() {
 
-        СommunicationService page =
-                new СommunicationService(driver);
+        CommunicationService page =
+                new CommunicationService(driver);
 
         page.clickLearnMoreAboutServiceButton();
         String actualTitle = page.getTitlePaymentByBankCard();
@@ -43,25 +56,31 @@ public class СommunicationServiceTest extends BaseTest {
         Assertions.assertEquals(expectedTitle, actualTitle);
     }
 
-    @DisplayName("Заполнение формы услуги связи с проверкой перехода к фрейму, что кнопка гугл пэй видна")
     @Test
+    @DisplayName("Заполнение формы услуги связи с проверкой перехода к фрейму, что кнопка гугл пэй видна")
+    @Owner("Вашурина Виктория")
+    @Link(name = "Website", url = "https://www.mts.by/")
     public void fillingOutFormCommunicationServicesCommunicationServicesTest() {
 
-        СommunicationService page = new СommunicationService(driver);
+        CommunicationService page = new CommunicationService(driver);
         ServicePaymentWindow pagePay = new ServicePaymentWindow(driver);
 
         page.fillingOutFormCommunicationServices("297777777", "100", "test@yandex.ru");
-        pagePay.switchingToPaymentIframe()
-                .googlePayButtonIsDisable()
+        pagePay.switchingToPaymentIframe();
+        new WebDriverWait(driver, 10).until(ExpectedConditions.visibilityOfElementLocated(ServicePaymentWindow.googlePayButton));
+        pagePay.clickGooglePayButton()
                 .exitingIframe();
     }
 
-    @DisplayName("Проверка всех плейсхолдеров полей оплаты услуги 'Услуги связи'")
+
     @Test
+    @DisplayName("Проверка всех плейсхолдеров полей оплаты услуги 'Услуги связи'")
+    @Owner("Вашурина Виктория")
+    @Link(name = "Website", url = "https://www.mts.by/")
     public void checkingPlaceholdersForСommunicationService() {
 
-        СommunicationService page =
-                new СommunicationService(driver);
+        CommunicationService page =
+                new CommunicationService(driver);
         String expectedPhone = "Номер телефона";
         String expectedAmount = "Сумма";
         String expectedEmail = "E-mail для отправки чека";

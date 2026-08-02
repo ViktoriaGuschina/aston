@@ -1,3 +1,4 @@
+import io.qameta.allure.Step;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
@@ -16,21 +17,24 @@ public class HomeInternetService {
         this.driver = driver;
     }
 
+    @Step("Получение текста плейсхолдера поля телефон")
     public String getPlaceholderPhoneFieldHomeInternetServices() {
         WebElement input = driver.findElement(phoneInternetField);
         return input.getAttribute("placeholder");
     }
 
+    @Step("Получение текста плейсхолдера поля сумма")
     public String getPlaceholderAmountFieldHomeInternetServices() {
         WebElement input = driver.findElement(amountInternetField);
         return input.getAttribute("placeholder");
     }
 
+    @Step("Получение текста плейсхолдера поля email")
     public String getPlaceholderEmailFieldHomeInternetServices() {
         WebElement input = driver.findElement(emailInternetField);
         return input.getAttribute("placeholder");
     }
-
+    @Step("Выбор услуги 'Домашний интернет' из списка услуг")
     public HomeInternetService choosingHomeInternetService() {
         driver.findElement(listOfServices).click();
         driver.findElement(homeInternet).click();
